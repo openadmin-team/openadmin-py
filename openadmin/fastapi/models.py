@@ -45,6 +45,8 @@ TableActions = Annotated[
     list[spec.ActionConfig],
     Field(default_factory=list, serialization_alias="__actions__"),
 ]
+
+
 TableValues = Annotated[
     dict[str, spec.ValueConfigValue],
     Field(default_factory=dict, serialization_alias="__values__"),
