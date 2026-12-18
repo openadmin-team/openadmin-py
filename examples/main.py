@@ -20,6 +20,8 @@ from .admin import (
     health,
     overview,
     publishers,
+    pydantic_form,
+    pydantic_table,
     reports,
     tags,
     weekdays,
@@ -68,6 +70,9 @@ admin_panel.section(
 )
 admin_panel.section(
     "Weekdays", icon="calendar-days", pages=[weekdays.page, form_test.page]
+)
+admin_panel.section(
+    "Pydantic", icon="shield-check", pages=[pydantic_table.page, pydantic_form.page]
 )
 
 app.mount("/admin", admin_panel.app, name="admin_panel")

@@ -32,7 +32,9 @@ from .section import Section
 from .spec import Spec
 from .stat import Stat, StatComponent, StatResponse, StatValue
 from .table import (
+    ActionConfig,
     ColumnConfigValue,
+    ColumnStyle,
     Table,
     TableComponent,
     TableData,
@@ -44,6 +46,7 @@ __all__ = [
     "COLORS",
     "Action",
     "ActionComponent",
+    "ActionConfig",
     "ActionResponse",
     "AreaChart",
     "AreaChartComponent",
@@ -54,6 +57,7 @@ __all__ = [
     "BarChartResponce",
     "Color",
     "ColumnConfigValue",
+    "ColumnStyle",
     "Component",
     "Error",
     "FieldConfig",

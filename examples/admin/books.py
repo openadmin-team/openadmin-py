@@ -3,6 +3,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 import asyncio
+from typing import Annotated
 from urllib.parse import quote
 
 from fastapi import Query, UploadFile
@@ -10,8 +11,13 @@ from pydantic import BaseModel
 from sqlalchemy import func, select
 
 from openadmin import spec
-from openadmin.fastapi import AdminPage, reference
-from openadmin.fastapi.deps import PageDep, SearchDep
+from openadmin.fastapi import (
+    AdminPage,
+    FormField,
+    PageDep,
+    SearchDep,
+    reference,
+)
 
 from ..lib import models
 from ..lib.database import AsyncSessionDep
@@ -130,7 +136,7 @@ async def get_all_books(
 
 
 class AddBookBody(BaseModel):
-    title: str
+    title: Annotated[str, FormField(color="amber")]
     author_id: int
     published_year: int | None = None
     summary: str | None = None
