@@ -467,10 +467,13 @@ class AdminPage:
 
     def __create_table_admin_decorator(
         self,
-        item: spec.Component,
+        item: spec.TableComponent,
         fastapi_decorator: Callable,
     ):
         def _(func: Callable[..., spec.Table | Awaitable[spec.Table]]) -> Callable:
+            item["columns"] = utils.merge_config(
+                utils.get_table_columns(func), item["columns"]
+            )
             item["query"] = utils.get_query_params(func)
             item["body"] = utils.get_body_params(func)
             item["form"] = utils.get_form_params(func)
@@ -499,10 +502,13 @@ class AdminPage:
 
     def __create_form_admin_decorator(
         self,
-        item: spec.Component,
+        item: spec.FormComponent,
         fastapi_decorator: Callable,
     ):
         def _(func: Callable[..., spec.Form | Awaitable[spec.Form]]) -> Callable:
+            item["fields"] = utils.merge_config(
+                utils.get_form_fields(func), item["fields"]
+            )
             item["query"] = utils.get_query_params(func)
             item["body"] = utils.get_body_params(func)
             item["form"] = utils.get_form_params(func)
