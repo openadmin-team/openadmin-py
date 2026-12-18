@@ -6,7 +6,7 @@ from typing import Annotated, Literal
 from urllib.parse import quote
 
 from fastapi import UploadFile
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 from sqlalchemy import func, select
 
 from openadmin import spec
@@ -14,7 +14,9 @@ from openadmin.fastapi import (
     AdminPage,
     PageDep,
     SearchDep,
+    TableActions,
     TableColumn,
+    TableValues,
     reference,
 )
 
@@ -62,14 +64,8 @@ class BookRow(BaseModel):
         TableColumn(style="file", label="Attachment", icon="file", color="amber"),
     ]
 
-    # Special row keys aren't columns. They can't be field names, so they are
-    # only renamed when the row is serialized.
-    values: dict[str, spec.ValueConfigValue] = Field(
-        default_factory=dict, serialization_alias="__values__"
-    )
-    actions: list[spec.ActionConfig] = Field(
-        default_factory=list, serialization_alias="__actions__"
-    )
+    values: TableValues
+    actions: TableActions
 
 
 @page.table(
