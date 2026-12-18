@@ -33,6 +33,7 @@ from .spec import Spec
 from .stat import Stat, StatComponent, StatResponse, StatValue
 from .table import (
     ColumnConfigValue,
+    ColumnStyle,
     Table,
     TableComponent,
     TableData,
@@ -54,6 +55,7 @@ __all__ = [
     "BarChartResponce",
     "Color",
     "ColumnConfigValue",
+    "ColumnStyle",
     "Component",
     "Error",
     "FieldConfig",
