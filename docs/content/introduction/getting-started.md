@@ -89,6 +89,7 @@ Visit `http://localhost:8000/admin/` for the UI, or `http://localhost:8000/admin
 The panel is unprotected by default — anyone who can reach `/admin` can view and act on every widget. See [Authentication](/auth/) before deploying anywhere reachable by untrusted users.
 :::
 
+
 ## Next steps
 
 - [Components](/components/) — every widget type, with its full option list.
