@@ -3,7 +3,7 @@ import { defineConfig } from 'vitepress'
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
   srcDir: "../content",
-  base: "/openadmin-py/",
+  base: "/openadmin/",
 
   title: "OpenAdmin",
   description: "Admin panel for python",
